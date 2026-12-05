@@ -264,6 +264,16 @@ func (s *requestTabs) renameEnvironment(from, to string) {
 	}
 }
 
+// useEnvironment has every pinned tab remember the environment named, which
+// is "" for none: such a tab takes the one in use when it is next shown.
+func (s *requestTabs) useEnvironment(name string) {
+	for _, tab := range s.tabs {
+		if tab.pinned {
+			tab.environment = name
+		}
+	}
+}
+
 // find returns the tab a request is pinned in, or nil if it is not pinned.
 func (s *requestTabs) find(r *collection.Request) *requestTab {
 	for _, tab := range s.tabs {

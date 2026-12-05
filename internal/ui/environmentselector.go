@@ -36,6 +36,9 @@ type environmentSelector struct {
 	workspaceTitle   *qtwidgets.QToolButton
 	environmentTitle *qtwidgets.QToolButton
 	setTitle         *qtwidgets.QToolButton
+	// apply gives every pinned tab the environment selected, enabled while
+	// there are any.
+	apply *qtwidgets.QToolButton
 	// play plays the pinned tabs, or stops them being played.
 	play *qtwidgets.QToolButton
 	// playing is set while the pinned tabs are being played.
@@ -73,6 +76,8 @@ func newEnvironmentSelector() *environmentSelector {
 	}
 	s.workspaceTitle = title(colourWorkspaces, drawMonitor, "Workspaces")
 	s.environmentTitle = title(colourEnvironments, drawGlobe, "Edit environment")
+	s.apply = title(colourEnvironments, drawApplyAll, "Use environment in all tabs")
+	s.apply.SetEnabled(false)
 	s.setTitle = title(colourSets, drawSets, "Request sets")
 	s.play = title(colourSets, s.playGlyph, "Execute set")
 	s.play.SetEnabled(false)
@@ -121,9 +126,12 @@ func newEnvironmentSelector() *environmentSelector {
 	layout.AddStretch()
 	layout.AddWidget(s.workspaceTitle.AsQWidget())
 	layout.AddWidget(s.workspace.AsQWidget())
-	layout.AddSpacing(12)
+	// The space before the environment is as wide as that before the set,
+	// which the margin of the apply button beside it widens.
+	layout.AddSpacing(15)
 	layout.AddWidget(s.environmentTitle.AsQWidget())
 	layout.AddWidget(s.environment.AsQWidget())
+	layout.AddWidget(s.apply.AsQWidget())
 	layout.AddSpacing(12)
 	layout.AddWidget(s.setTitle.AsQWidget())
 	layout.AddWidget(s.set.AsQWidget())

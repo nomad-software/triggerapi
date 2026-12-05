@@ -345,7 +345,9 @@ bindings, for Linux.
   environment while the tab is shown makes the tab remember that one. A tab
   that remembers none yet, or whose environment has been removed, takes the
   environment in use. The environments are kept in the set the tabs belong
-  to, and follow an environment that is renamed.
+  to, and follow an environment that is renamed. The button beside the
+  environment's drop-down gives every pinned tab, and so the set they belong
+  to, the environment selected.
 - Save the pinned tabs as named sets, on the Sets tab beneath the search of
   the Requests tab. A set holds the pinned tabs, which can be requests from
   any folders; choosing another set replaces the tabs with its own, and

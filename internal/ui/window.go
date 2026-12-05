@@ -509,6 +509,7 @@ func NewWindow(files Files) *Window {
 	w.environment.onEnvironment = w.environments.list.SetCurrentRow
 	w.environment.workspaceTitle.OnClicked(func(_ bool) { w.focusSidebar(tabWorkspaces) })
 	w.environment.environmentTitle.OnClicked(func(_ bool) { w.editEnvironment() })
+	w.environment.apply.OnClicked(func(_ bool) { w.applyEnvironment() })
 	w.environment.setTitle.OnClicked(func(_ bool) { w.showSets() })
 	w.environment.onSet = w.requests.sets.chooseAt
 	w.environment.play.OnClicked(func(_ bool) { w.playSet() })

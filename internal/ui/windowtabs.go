@@ -92,10 +92,20 @@ func (w *Window) rememberEnvironment() {
 }
 
 // keepTabs keeps the pinned tabs, with their environments, as those of the
-// set chosen, and has the play button follow them.
+// set chosen, and has the play button and the button which gives them all
+// the environment follow them.
 func (w *Window) keepTabs() {
-	w.requests.sets.keep(w.tabs.pinned())
+	pinned := w.tabs.pinned()
+	w.requests.sets.keep(pinned)
+	w.environment.apply.SetEnabled(len(pinned.Requests) > 0)
 	w.updatePlay()
+}
+
+// applyEnvironment has every pinned tab, and so the set chosen, remember
+// the environment in use, so that each is shown with it.
+func (w *Window) applyEnvironment() {
+	w.tabs.useEnvironment(w.environments.activeName())
+	w.keepTabs()
 }
 
 // renamedEnvironment gives the tabs and the sets which remember an

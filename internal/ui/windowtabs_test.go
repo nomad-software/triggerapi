@@ -196,3 +196,43 @@ func TestPlayFollowsSet(t *testing.T) {
 		}
 	})
 }
+
+// The button beside the environments gives every pinned tab, and the set
+// chosen, the environment selected.
+func TestApplyEnvironment(t *testing.T) {
+	files := setTabsFixture(t, []string{"Dev", "Live", "Stage"}, map[string]string{"A": "Dev", "B": "Stage"})
+	qute.PostSync(func() {
+		w := NewWindow(files.Files)
+		w.Show()
+		if w.environment.apply.IsEnabled() {
+			t.Error("apply enabled with no pinned tabs")
+		}
+		sets := w.requests.sets
+		sets.list.SetCurrentItem(sets.list.Item(0))
+		if !w.environment.apply.IsEnabled() {
+			t.Error("apply disabled with the tabs of a set")
+		}
+		w.environments.list.SetCurrentRow(1)
+		w.environment.apply.Click()
+		for i, tab := range w.tabs.tabs {
+			if tab.environment != "Live" {
+				t.Errorf("tab %d remembers %q", i, tab.environment)
+			}
+		}
+		if got, want := setEnvironments(sets.active), map[string]string{"A": "Live", "B": "Live"}; !maps.Equal(got, want) {
+			t.Errorf("set remembers %v", got)
+		}
+		w.tabs.bar.SetCurrentIndex(1)
+		if got := w.environments.activeName(); got != "Live" {
+			t.Errorf("B shown with %q", got)
+		}
+	})
+
+	saved, err := loadRequests(files.Requests)
+	if err != nil || len(saved.Sets) != 1 {
+		t.Fatalf("saved %+v, %v", saved, err)
+	}
+	if got, want := setEnvironments(saved.Sets[0]), map[string]string{"A": "Live", "B": "Live"}; !maps.Equal(got, want) {
+		t.Errorf("saved set remembers %v", got)
+	}
+}

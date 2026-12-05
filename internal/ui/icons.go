@@ -490,6 +490,22 @@ func whitePen() *qtgui.QPen {
 	return pen
 }
 
+// drawApplyAll draws an arrow pointing down, for giving all the tabs of
+// requests the environment selected.
+func drawApplyAll(painter *qtgui.QPainter) {
+	pen := whitePen()
+	pen.SetWidth(12)
+	painter.SetPen(pen)
+	painter.SetBrushStyle(qtcore.NoBrush)
+	path := qtgui.NewQPainterPath()
+	path.MoveTo(qtcore.QPointF{X: 64, Y: 30})
+	path.LineTo(qtcore.QPointF{X: 64, Y: 96})
+	path.MoveTo(qtcore.QPointF{X: 38, Y: 70})
+	path.LineTo(qtcore.QPointF{X: 64, Y: 96})
+	path.LineTo(qtcore.QPointF{X: 90, Y: 70})
+	painter.DrawPath(path)
+}
+
 // drawPlay draws the triangle of a play button, for playing the requests of
 // a set one after another.
 func drawPlay(painter *qtgui.QPainter) {
